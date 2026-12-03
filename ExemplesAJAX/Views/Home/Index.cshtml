@@ -4,14 +4,16 @@
 
 @section Scripts{
     <script>
-        // TODO: Écrire votre script
+        $.get('@Url.Action("Ajax", "Home")', function (contenu) {
+            $("#partial1").html(contenu);
+        });
     </script>
 }
 
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
     <!--Utiliser ce div pour afficher la 1ere vue partielle-->
-    <div></div>
+    <div id="partial1"></div>
     <!--Utiliser ce div pour afficher la 2e vue partielle-->
     <div></div>
 </div>
