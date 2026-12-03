@@ -8,6 +8,19 @@
             $("#partial1").html(contenu);
         });
     </script>
+
+    <script>
+        function fonctionBoutton() {
+            let data = {
+                qty: $("#numQty").val(),
+                texte: $("#txtExemple").val()
+            };
+            $.get('Partielle2', function(data){
+                $("#partial2").html(data);
+}
+            console.log(data);
+        }
+    </script>
 }
 
 <div class="text-center">
@@ -15,5 +28,12 @@
     <!--Utiliser ce div pour afficher la 1ere vue partielle-->
     <div id="partial1"></div>
     <!--Utiliser ce div pour afficher la 2e vue partielle-->
-    <div></div>
+    <div id="partial2"></div>
+</div>
+
+
+<div>
+<input id="txtExemple" type="text" placeholder="Exemple" value=""/>
+<input id="numQty" type="number" value="" />
+<button id="btn1" onclick="fonctionBoutton()">AJAX avec data</button>
 </div>
