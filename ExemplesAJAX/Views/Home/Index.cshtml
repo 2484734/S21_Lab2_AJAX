@@ -4,7 +4,7 @@
 
 @section Scripts{
     <script>
-        $.get('@Url.Action("Ajax", "Home")', function (contenu) {
+        $.get('@Url.Action("Partielle1", "Home")', function (contenu) {
             $("#partial1").html(contenu);
         });
     </script>
@@ -15,10 +15,9 @@
                 qty: $("#numQty").val(),
                 texte: $("#txtExemple").val()
             };
-            $.get('Partielle2', function(data){
-                $("#partial2").html(data);
-}
-            console.log(data);
+            $.get('@Url.Action("Partielle2", "Home")', data, function(contenu){
+                $("#partial2").html(contenu);
+});
         }
     </script>
 }
@@ -27,13 +26,16 @@
     <h1 class="display-4">Welcome</h1>
     <!--Utiliser ce div pour afficher la 1ere vue partielle-->
     <div id="partial1"></div>
+
+    <div>
+<input id="txtExemple" type="text" placeholder="Exemple" value=""/>
+<input id="numQty" type="number" value="" />
+<button id="btn1" onclick="fonctionBoutton()">AJAX avec data</button>
+</div>
+
     <!--Utiliser ce div pour afficher la 2e vue partielle-->
     <div id="partial2"></div>
 </div>
 
 
-<div>
-<input id="txtExemple" type="text" placeholder="Exemple" value=""/>
-<input id="numQty" type="number" value="" />
-<button id="btn1" onclick="fonctionBoutton()">AJAX avec data</button>
-</div>
+

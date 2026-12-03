@@ -30,9 +30,13 @@ namespace ExemplesAJAX.Controllers
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
-        public IActionResult Ajax()
+        public IActionResult Partielle1()
         {
             return PartialView("Partielle");
+        }
+        public IActionResult Partielle2(Partielle2DTO partielle2DTO)
+        {
+            return PartialView("Partielle2", partielle2DTO);
         }
     }
 }
